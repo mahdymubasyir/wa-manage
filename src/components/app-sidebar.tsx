@@ -1,9 +1,9 @@
-import { BookOpen, Gauge } from 'lucide-react';
-import { useState } from 'react';
+import { BookOpen, Gauge, Wifi } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router';
 import {
   Sidebar,
   SidebarContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -11,11 +11,11 @@ import {
   SidebarRail,
 } from './ui/sidebar';
 
-const educationItems = [
-  { title: 'Universitas', url: '/dashboard/education/universitas' },
-  { title: 'Fakultas', url: '/dashboard/education/fakultas' },
-  { title: 'Jurusan', url: '/dashboard/education/jurusan' },
-];
+// const educationItems = [
+//   { title: 'Universitas', url: '/dashboard/education/universitas' },
+//   { title: 'Fakultas', url: '/dashboard/education/fakultas' },
+//   { title: 'Jurusan', url: '/dashboard/education/jurusan' },
+// ];
 
 function isPathActive(pathname: string, url: string) {
   return pathname === url || pathname.startsWith(`${url}/`);
@@ -23,7 +23,7 @@ function isPathActive(pathname: string, url: string) {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { pathname } = useLocation();
-  const [educationOpen, setEducationOpen] = useState(() => pathname.startsWith('/education'));
+  // const [educationOpen, setEducationOpen] = useState(() => pathname.startsWith('/education'));
 
   return (
     <Sidebar {...props} className='border-r border-sidebar-border bg-sidebar'>
@@ -43,6 +43,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
 
       <SidebarContent className='px-3 py-4'>
+        <SidebarGroupLabel>Setup WhatsApp</SidebarGroupLabel>
         <SidebarMenu className='gap-1'>
           <SidebarMenuItem>
             <SidebarMenuButton
@@ -53,6 +54,18 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <NavLink to='/dashboard'>
                 <Gauge aria-hidden='true' />
                 <span>Dashboard</span>
+              </NavLink>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              isActive={isPathActive(pathname, '/signin-wa')}
+              className='h-10 gap-3 px-3 text-sm'
+            >
+              <NavLink to='/dashboard/signin-wa'>
+                <Wifi aria-hidden='true' />
+                <span>Login WhatsApp</span>
               </NavLink>
             </SidebarMenuButton>
           </SidebarMenuItem>
